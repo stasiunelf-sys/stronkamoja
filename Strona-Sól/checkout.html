@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasa | Podsumowanie Zamówienia – Kłodawski Kryształ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Nagłówek (Menu) -->
+    <header class="header scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"></span> Kłodawski Kryształ
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Strona Główna</a></li>
+                    <li><a href="index.html#health" class="nav-link">Właściwości Zdrowotne</a></li>
+                    <li><a href="index.html#product" class="nav-link">Nasz Produkt</a></li>
+                    <li><a href="admin.html" class="nav-link">Panel Manadżera</a></li>
+                    <li>
+                        <button class="nav-cart-btn" id="navCartBtn" aria-label="Koszyk">
+                            <span style="font-size: 1.2rem;">🛒</span>
+                            <span class="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Główne Podsumowanie Kasy -->
+    <main class="checkout-page">
+        <div class="checkout-grid">
+            
+            <!-- Lewa strona: Formularze dostawy i płatności -->
+            <section class="checkout-form-section">
+                <h2>Dane Dostawy i Płatność</h2>
+                
+                <form id="checkoutForm" onsubmit="processCheckout(event)">
+                    <!-- Sekcja danych osobowych -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--bg-dark);">1. Dane Odbiorcy</h3>
+                        <div class="form-group-grid">
+                            <div class="form-group">
+                                <label for="firstName">Imię *</label>
+                                <input type="text" id="firstName" class="form-control" required placeholder="np. Anna">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Nazwisko *</label>
+                                <input type="text" id="lastName" class="form-control" required placeholder="np. Kowalska">
+                            </div>
+                        </div>
+                        <div class="form-group-grid">
+                            <div class="form-group">
+                                <label for="email">Adres E-mail *</label>
+                                <input type="email" id="email" class="form-control" required placeholder="np. anna.kowalska@email.pl">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Numer Telefonu *</label>
+                                <input type="tel" id="phone" class="form-control" required placeholder="np. 500 123 456" pattern="[0-9\s-+]{9,15}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekcja Metody Dostawy -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--bg-dark);">2. Metoda Dostawy</h3>
+                        <div class="shipping-methods">
+                            <label class="method-option selected" id="shipPaczkomat">
+                                <input type="radio" name="shippingMethod" value="paczkomat" checked onclick="selectShipping('paczkomat', 12.99)">
+                                <div class="method-details">
+                                    <span class="method-name">Paczkomat InPost</span>
+                                    <span class="method-descr">Dostawa do wybranego paczkomatu (1-2 dni robocze)</span>
+                                </div>
+                                <span class="method-price">12,99 zł</span>
+                            </label>
+                            
+                            <label class="method-option" id="shipKurier">
+                                <input type="radio" name="shippingMethod" value="kurier" onclick="selectShipping('kurier', 18.00)">
+                                <div class="method-details">
+                                    <span class="method-name">Kurier DPD / InPost</span>
+                                    <span class="method-descr">Dostawa pod same drzwi (1-2 dni robocze)</span>
+                                </div>
+                                <span class="method-price">18,00 zł</span>
+                            </label>
+                        </div>
+
+                        <!-- Szczegółowe pola dla Paczkomatu / Adresu -->
+                        <div class="form-group" id="paczkomatField">
+                            <label for="paczkomatCode">Kod Paczkomatu *</label>
+                            <input type="text" id="paczkomatCode" class="form-control" placeholder="np. WAW12M (lub wpisz 'Mój paczkomat')">
+                        </div>
+
+                        <div class="form-group" id="addressField" style="display: none;">
+                            <label for="address">Adres Dostawy (Ulica, nr domu/mieszkania) *</label>
+                            <input type="text" id="address" class="form-control" placeholder="np. ul. Kwiatowa 5 m. 12">
+                            <div class="form-group-grid" style="margin-top: 1rem; margin-bottom: 0;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="postalCode">Kod Pocztowy *</label>
+                                    <input type="text" id="postalCode" class="form-control" placeholder="00-000">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="city">Miasto *</label>
+                                    <input type="text" id="city" class="form-control" placeholder="Warszawa">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekcja Metody Płatności -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--bg-dark);">3. Płatność (Symulacja Bezpiecznej Transakcji)</h3>
+                        <div class="payment-methods">
+                            <label class="method-option selected" id="payBlik">
+                                <input type="radio" name="paymentMethod" value="blik" checked onclick="selectPayment('blik')">
+                                <div class="method-details">
+                                    <span class="method-name">BLIK</span>
+                                    <span class="method-descr">Szybka płatność kodem z aplikacji bankowej</span>
+                                </div>
+                            </label>
+                            
+                            <label class="method-option" id="payTransfer">
+                                <input type="radio" name="paymentMethod" value="transfer" onclick="selectPayment('transfer')">
+                                <div class="method-details">
+                                    <span class="method-name">Przelew Tradycyjny</span>
+                                    <span class="method-descr">Dane do przelewu otrzymasz w potwierdzeniu</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Ekran kodu BLIK -->
+                        <div class="blik-input-container active" id="blikContainer">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                                Wpisz dowolny 6-cyfrowy kod BLIK z aplikacji bankowej, aby przetestować system płatności:
+                            </p>
+                            <div class="blik-field">
+                                <input type="text" id="blikCode" class="form-control blik-code-input" maxlength="6" placeholder="000000" pattern="[0-9]{6}">
+                                <span style="font-size: 0.9rem; color: #4CAF50; font-weight: 600;">✓ Gotowy do testu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">
+                        Kupuję i Płacę
+                    </button>
+                </form>
+            </section>
+            
+            <!-- Prawa strona: Podsumowanie Koszyka -->
+            <section class="checkout-summary-section">
+                <h3>Podsumowanie Koszyka</h3>
+                
+                <div class="summary-items" id="checkoutSummaryItems">
+                    <!-- Dynamicznie generowane przez JS -->
+                </div>
+                
+                <div class="summary-totals">
+                    <div class="summary-row">
+                        <span>Wartość koszyka</span>
+                        <span id="subtotalVal">0,00 zł</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Dostawa</span>
+                        <span id="shippingVal">12,99 zł</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Do zapłaty</span>
+                        <span id="totalVal">0,00 zł</span>
+                    </div>
+                </div>
+
+                <!-- Objaśnienie prawdziwych płatności dla klienta -->
+                <div style="background-color: rgba(212, 163, 115, 0.1); border: 1px solid var(--accent-gold); padding: 1.25rem; border-radius: 6px; font-size: 0.85rem; color: var(--text-secondary);">
+                    <strong style="color: var(--bg-dark); display: block; margin-bottom: 5px;">ℹ️ Jak działają prawdziwe płatności?</strong>
+                    <p>Aby połączyć ten koszyk z kontem bankowym i przyjmować prawdziwe pieniądze od klientów w Polsce, wystarczy podpiąć operatora bramki płatności, np.:</p>
+                    <ul style="margin: 8px 0 8px 18px; padding: 0;">
+                        <li><strong>Stripe Checkout</strong> – najprostszy, gotowy widget płatniczy (karty, Apple Pay, Google Pay). Twój kod przekieruje klienta na ich stronę i po płatności wróci z statusem sukcesu.</li>
+                        <li><strong>Przelewy24 / PayU / Tpay</strong> – najpopularniejsze w Polsce, wymagają założenia konta firmowego i krótkiego skryptu na serwerze (backend), który generuje link płatności.</li>
+                    </ul>
+                    <p>Obecnie uruchomiona jest bezpieczna **symulacja deweloperska** – Twoje zamówienia zostaną zapisane w panelu menedżera bez pobierania realnych pieniędzy.</p>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Nakładka Sukcesu (Success Modal) -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-icon">✓</div>
+            <h2>Dziękujemy za Zamówienie!</h2>
+            <p>Płatność została pomyślnie zautoryzowana. Twoje zamówienie otrzymało identyfikator <strong id="orderIdLabel">#1001</strong> i zostało przekazane do realizacji.</p>
+            <p style="font-size: 0.9rem; margin-bottom: 2rem;">Możesz sprawdzić stan tego zamówienia oraz edytować dane produktów przechodząc do Panelu Menedżera.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="index.html" class="btn btn-secondary">Wróć do sklepu</a>
+                <a href="admin.html" class="btn btn-primary">Panel Menedżera</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wysuwany Koszyk (Drawer Cart) - ukryty i wyzwalany z menu -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Twój Koszyk</h3>
+            <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-footer">
+            <div class="cart-totals">
+                <span>Razem:</span>
+                <span id="cartTotalsVal">0,00 zł</span>
+            </div>
+            <button class="btn btn-primary" onclick="document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open');" style="width: 100%;">Zamknij koszyk</button>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script>
+        let currentShippingCost = 12.99;
+
+        // Inicjalizacja podsumowania w kasie
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckoutSummary();
+            
+            // Jeśli koszyk jest pusty, przekieruj z powrotem do sklepu
+            if (cart.length === 0) {
+                alert("Twój koszyk jest pusty! Dodaj produkt, aby przejść do płatności.");
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Obsługa wyboru metody dostawy
+        function selectShipping(method, cost) {
+            document.getElementById('shipPaczkomat').classList.remove('selected');
+            document.getElementById('shipKurier').classList.remove('selected');
+            
+            const paczkomatField = document.getElementById('paczkomatField');
+            const addressField = document.getElementById('addressField');
+            
+            if (method === 'paczkomat') {
+                document.getElementById('shipPaczkomat').classList.add('selected');
+                paczkomatField.style.display = 'block';
+                addressField.style.display = 'none';
+                document.getElementById('paczkomatCode').setAttribute('required', 'true');
+                document.getElementById('address').removeAttribute('required');
+                document.getElementById('postalCode').removeAttribute('required');
+                document.getElementById('city').removeAttribute('required');
+            } else {
+                document.getElementById('shipKurier').classList.add('selected');
+                paczkomatField.style.display = 'none';
+                addressField.style.display = 'block';
+                document.getElementById('paczkomatCode').removeAttribute('required');
+                document.getElementById('address').setAttribute('required', 'true');
+                document.getElementById('postalCode').setAttribute('required', 'true');
+                document.getElementById('city').setAttribute('required', 'true');
+            }
+
+            currentShippingCost = cost;
+            renderCheckoutSummary();
+        }
+
+        // Obsługa wyboru metody płatności
+        function selectPayment(method) {
+            document.getElementById('payBlik').classList.remove('selected');
+            document.getElementById('payTransfer').classList.remove('selected');
+            
+            const blikContainer = document.getElementById('blikContainer');
+            
+            if (method === 'blik') {
+                document.getElementById('payBlik').classList.add('selected');
+                blikContainer.classList.add('active');
+                document.getElementById('blikCode').setAttribute('required', 'true');
+            } else {
+                document.getElementById('payTransfer').classList.add('selected');
+                blikContainer.classList.remove('active');
+                document.getElementById('blikCode').removeAttribute('required');
+            }
+        }
+
+        // Renderowanie podsumowania zamówienia w prawej kolumnie
+        function renderCheckoutSummary() {
+            const summaryContainer = document.getElementById('checkoutSummaryItems');
+            const subtotalVal = document.getElementById('subtotalVal');
+            const shippingVal = document.getElementById('shippingVal');
+            const totalVal = document.getElementById('totalVal');
+            
+            if (!summaryContainer) return;
+            
+            if (cart.length === 0) {
+                summaryContainer.innerHTML = '<p>Brak produktów w koszyku.</p>';
+                return;
+            }
+            
+            let html = '';
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                html += `
+                    <div class="summary-item">
+                        <span class="item-title"><strong>${item.quantity}x</strong> ${item.name}</span>
+                        <span class="item-price">${itemTotal.toFixed(2)} zł</span>
+                    </div>
+                `;
+            });
+            
+            summaryContainer.innerHTML = html;
+            if (subtotalVal) subtotalVal.textContent = `${subtotal.toFixed(2)} zł`;
+            if (shippingVal) shippingVal.textContent = `${currentShippingCost.toFixed(2)} zł`;
+            
+            const total = subtotal + currentShippingCost;
+            if (totalVal) totalVal.textContent = `${total.toFixed(2)} zł`;
+        }
+
+        // Finalizacja zamówienia (Obsługa kliknięcia "Kupuję i płacę")
+        function processCheckout(event) {
+            event.preventDefault();
+            
+            const btn = event.submitter;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Autoryzacja płatności...";
+            
+            // Pobranie danych z formularza
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const shippingMethod = document.querySelector('input[name="shippingMethod"]:checked').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            let deliveryDetails = '';
+            if (shippingMethod === 'paczkomat') {
+                deliveryDetails = `Paczkomat: ${document.getElementById('paczkomatCode').value}`;
+            } else {
+                deliveryDetails = `${document.getElementById('address').value}, ${document.getElementById('postalCode').value} ${document.getElementById('city').value}`;
+            }
+            
+            // Symulacja ładowania płatności bramki
+            setTimeout(() => {
+                btn.textContent = "Zapisywanie zamówienia...";
+                
+                // Generowanie losowego ID zamówienia
+                const orderId = '#' + Math.floor(100000 + Math.random() * 90000);
+                
+                // Wyliczenie kwoty
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const total = subtotal + currentShippingCost;
+                
+                // Stworzenie obiektu zamówienia
+                const newOrder = {
+                    id: orderId,
+                    date: new Date().toLocaleString('pl-PL'),
+                    customer: `${firstName} ${lastName}`,
+                    email: email,
+                    phone: phone,
+                    items: cart.map(item => `${item.quantity}x ${item.name}`).join(', '),
+                    delivery: shippingMethod === 'paczkomat' ? 'Paczkomat InPost' : 'Kurier',
+                    deliveryDetails: deliveryDetails,
+                    payment: paymentMethod === 'blik' ? 'BLIK' : 'Przelew tradycyjny',
+                    total: `${total.toFixed(2)} zł`,
+                    status: 'Opłacone'
+                };
+                
+                // Zapisz zamówienie w panelu administratora (LocalStorage)
+                const orders = JSON.parse(localStorage.getItem('klodawa_orders')) || [];
+                orders.unshift(newOrder); // Dodaj na początku
+                localStorage.setItem('klodawa_orders', JSON.stringify(orders));
+                
+                // Wyczyść koszyk
+                cart = [];
+                saveCart();
+                updateCartCount();
+                
+                // Wyświetl modal sukcesu
+                document.getElementById('orderIdLabel').textContent = orderId;
+                document.getElementById('successOverlay').classList.add('active');
+                
+            }, 2000); // 2 sekundy symulacji bramki płatności
+        }
+    </script>
+</body>
+</html>

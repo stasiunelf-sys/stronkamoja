@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kłodawski Kryształ – Naturalna Różowa Sól Kłodawska</title>
+    <meta name="description" content="Odkryj prawdziwy skarb polskiej ziemi. Naturalna, różowa sól kłodawska niejodowana i jodowana wspierająca zdrowie tarczycy. Kup bezpośrednio u źródła.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Powiadomienia Toast (Dynamiczne przez JS) -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Nagłówek (Menu) -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"></span> Kłodawski Kryształ
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Strona Główna</a></li>
+                    <li><a href="#health" class="nav-link">Właściwości Zdrowotne</a></li>
+                    <li><a href="#product" class="nav-link">Nasz Produkt</a></li>
+                    <li><a href="admin.html" class="nav-link">Panel Manadżera</a></li>
+                    <li>
+                        <button class="nav-cart-btn" id="navCartBtn" aria-label="Koszyk">
+                            <span style="font-size: 1.2rem;">🛒</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">100% Naturalna i Nierafinowana</span>
+                <h1>Najczystsza Sól Różowa z <span>Polskich Złóż</span></h1>
+                <p class="hero-descr">
+                    Wydobywana tradycyjnymi metodami na głębokości ponad 600 metrów w Kopalni Soli Kłodawa. Bez chemicznego wybielania, bez antyzbrylaczy – czysta esencja natury bogata w minerały.
+                </p>
+                <div class="hero-actions">
+                    <a href="#product" class="btn btn-primary">Kup Teraz</a>
+                    <a href="#health" class="btn btn-secondary">Poznaj Właściwości</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-container">
+                    <img src="assets/salt.png" alt="Różowe kryształy soli kłodawskiej w słoiczku">
+                    <div class="hero-image-badge">
+                        <span class="badge-title">Pochodzenie</span>
+                        <span class="badge-val">Polska, Kłodawa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cechy (Features) -->
+    <section class="features">
+        <div class="section-header">
+            <span class="section-subtitle">Dlaczego Kłodawa?</span>
+            <h2 class="section-title">Tradycja, Czystość i Zdrowie</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">💎</span>
+                <h3>Brak mikroplastiku</h3>
+                <p>W przeciwieństwie do współczesnej soli morskiej, nasza sól pochodzi z pradawnych złóż morza cechsztyńskiego sprzed 250 milionów lat, całkowicie wolnych od zanieczyszczeń cywilizacyjnych.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌿</span>
+                <h3>Nierafinowana</h3>
+                <p>Nie przechodzi procesu chemicznego oczyszczania ani suszenia w wysokich temperaturach, dzięki czemu zachowuje swoją naturalną strukturę oraz pełną gamę bioelementów.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧬</span>
+                <h3>Bogactwo Minerałów</h3>
+                <p>Naturalne źródło magnezu, wapnia, potasu, cynku, żelaza i miedzi. Charakterystyczny różowy kolor to zasługa bezpiecznych związków żelaza.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Zdrowotna (Thyroid & Health Focus) -->
+    <section class="health-focus" id="health">
+        <div class="health-container">
+            <div class="health-visual">
+                <div class="health-visual-logo">🦋</div>
+                <h3 class="health-visual-title">Twoja Tarczyca Potrzebuje Jodu</h3>
+                <p style="color: #A59E97; font-size: 0.95rem; max-width: 320px; margin: 0 auto 1.5rem;">Jod jest kluczowym pierwiastkiem stymulującym produkcję hormonów tarczycy.</p>
+                <div class="health-visual-formula">Iodine (I₂)</div>
+            </div>
+            <div class="health-content">
+                <span class="section-subtitle" style="color: var(--accent-pink);">Medyczne Fakty</span>
+                <h2>Wpływ naturalnego jodu na <span>Twoją tarczycę</span></h2>
+                <p class="health-text">
+                    Tarczyca to mały, ale niezwykle ważny gruczoł w kształcie motyla, który kontroluje metabolizm całego organizmu. Do prawidłowej produkcji hormonów (tyroksyny T4 i trójjodotyroniny T3) niezbędna jest codzienna dostawa jodu. Jego niedobór prowadzi do powiększenia tarczycy (tzw. wola) oraz niedoczynności, która objawia się ciągłym zmęczeniem, przybieraniem na wadze i obniżonym nastrojem.
+                </p>
+                <div class="health-facts">
+                    <div class="fact-item">
+                        <span class="fact-icon">🩺</span>
+                        <div>
+                            <h4>Naturalna profilaktyka niedoborów</h4>
+                            <p>Nasza sól kłodawska jest wzbogacana o jod (jodan potasu) zgodnie z polskim programem profilaktyki, zapewniając odpowiednią dawkę dobową przy codziennym spożyciu.</p>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-icon">⚡</span>
+                        <div>
+                            <h4>Regulacja metabolizmu i energii</h4>
+                            <p>Właściwy poziom hormonów tarczycy stymulowanych przez jod wspiera spalanie kalorii, reguluje temperaturę ciała oraz poprawia koncentrację i siły witalne.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prezentacja Jednego Produktu (Product Showcase) -->
+    <section class="product-showcase" id="product">
+        <div class="section-header">
+            <span class="section-subtitle">Oferta Specjalna</span>
+            <h2 class="section-title">Kłodawski Różowy Kryształ</h2>
+        </div>
+        <div class="product-detail-container">
+            <div class="product-gallery">
+                <div class="product-image-main">
+                    <img src="assets/salt.png" alt="Sól Kłodawska Różowa Jodowana Premium">
+                </div>
+            </div>
+            <div class="product-meta">
+                <span class="product-tag">Bestseller | Sól Jodowana</span>
+                <h3 class="product-title">Naturalna Różowa Sól Kłodawska (1kg)</h3>
+                
+                <div class="product-rating">
+                    <div class="stars">★★★★★</div>
+                    <span class="rating-text">(148 opinii klientów)</span>
+                </div>
+                
+                <div class="product-price-box">
+                    <span class="price-current">24,99 zł</span>
+                    <span class="price-unit">/ słoik szklany 1kg</span>
+                </div>
+                
+                <p class="product-description-short">
+                    Ręcznie selekcjonowane, grube kryształy soli o naturalnym, delikatnym różowym zabarwieniu. Pakowana w elegancki, ekologiczny szklany słoik z drewnianą pokrywką – idealna zarówno do kuchni jako sól spożywcza, jak i do relaksujących kąpieli solankowych.
+                </p>
+                
+                <ul class="product-info-list">
+                    <li>100% naturalna sól kamienna, kamienny minerał</li>
+                    <li>Wzbogacona o niezbędny dla tarczycy jod</li>
+                    <li>Ekologiczne szklane opakowanie wielokrotnego użytku</li>
+                    <li>Wydobyta i zapakowana w Polsce</li>
+                </ul>
+                
+                <div class="purchase-area">
+                    <div class="qty-selector">
+                        <button class="qty-btn minus" aria-label="Zmniejsz">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" id="productQty">
+                        <button class="qty-btn plus" aria-label="Zwiększ">+</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="addToCart('sol-klodawska-rozowa', document.getElementById('productQty').value)">
+                        Dodaj do Koszyka
+                    </button>
+                    <button class="btn btn-dark" onclick="quickPurchase('sol-klodawska-rozowa', document.getElementById('productQty').value)">
+                        Kup Teraz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opinie Klientów (Reviews) -->
+    <section class="features" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <span class="section-subtitle">Głos Naszych Klientów</span>
+            <h2 class="section-title">Co mówią o nas kupujący?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" style="padding: 2rem;">
+                <div class="stars" style="margin-bottom: 1rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 1rem; font-size: 0.95rem;">
+                    "Kupiłam ze względu na problemy z niedoczynnością tarczycy – lekarz zalecił zmianę zwykłej soli warzonej na naturalną jodowaną. Sól jest świetnej jakości, a słoik pięknie prezentuje się na blacie kuchennym!"
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.9rem;">Anna K., Warszawa</strong>
+            </div>
+            <div class="feature-card" style="padding: 2rem;">
+                <div class="stars" style="margin-bottom: 1rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 1rem; font-size: 0.95rem;">
+                    "Smak tej soli jest zupełnie inny niż tej sklepowej, chemicznej. Używam jej zarówno do potraw, jak i do kąpieli po ciężkim treningu. Skóra po kąpieli jest niesamowicie gładka. Zdecydowanie polecam."
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.9rem;">Mariusz T., Poznań</strong>
+            </div>
+            <div class="feature-card" style="padding: 2rem;">
+                <div class="stars" style="margin-bottom: 1rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 1rem; font-size: 0.95rem;">
+                    "Wysyłka ekspresowa, paczka świetnie zabezpieczona w duchu zero-waste (szkło i papier). Sól ma piękny, różowy odcień i grube kryształy, które mielę w młynku. Idealny zakup."
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.9rem;">Karolina W., Gdańsk</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wysuwany Koszyk (Drawer Cart) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Twój Koszyk</h3>
+            <button class="cart-close-btn" id="cartCloseBtn" aria-label="Zamknij koszyk">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- Wypełniane przez JavaScript -->
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-totals">
+                <span>Razem:</span>
+                <span id="cartTotalsVal">0,00 zł</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" id="cartCheckoutBtn" style="width: 100%; text-align: center;">
+                Przejdź do Płatności
+            </a>
+        </div>
+    </div>
+
+    <!-- Stopka (Footer) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Kłodawski Kryształ</h3>
+                <p>Dostarczamy najwyższej jakości, w 100% naturalną sól kamienną z serca Polski. Wspieramy zdrowy styl życia i ekologiczne wybory.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Facebook">FB</a>
+                    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="#health">Właściwości Zdrowotne</a></li>
+                    <li><a href="#product">Nasz Produkt</a></li>
+                    <li><a href="admin.html">Panel Zarządzania</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li>Email: kontakt@klodawskikrystal.pl</li>
+                    <li>Telefon: +48 123 456 789</li>
+                    <li>Adres: ul. Solna 12, 62-650 Kłodawa</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kłodawski Kryształ. Wszystkie prawa zastrzeżone.</p>
+            <p>Projekt strony: Antigravity AI</p>
+        </div>
+    </footer>
+
+    <!-- Skrypty -->
+    <script src="cart.js"></script>
+    <script>
+        // Efekt zmniejszania nagłówka przy przewijaniu
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
